@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>生活塑膠與寶特瓶（PET）綠色科技｜喜感情境式永續回收測驗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Sticker Style Palette */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ebe0f7;
+      --tertiary: #0096cc;
+      --tertiary-surface: #e0f5fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-surface: #fee2e2;
+
+      /* Semantic */
+      --positive: #0f766e;
+      --positive-surface: #e2f6f3;
+      --warning: #b45309;
+      --warning-surface: #fef3c7;
+
+      /* Focus */
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Sticker Tinted Shadows */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.3);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type Scale (Focused Tool / Interactive Quiz) */
+      --display-size: clamp(1.85rem, 1.3rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hero-mascot-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .mascot-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-sound-on {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-warning-armed {
+      background: var(--warning-surface);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    /* Animated Live Telemetry Scoreboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .stat-card:nth-child(3n+2) {
+      box-shadow: var(--shadow-sky);
+    }
+
+    .stat-card:nth-child(3n+3) {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .stat-value--pink {
+      color: var(--primary);
+    }
+
+    .stat-value--grape {
+      color: var(--secondary);
+    }
+
+    .stat-unit {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .lollipop-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .lollipop-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .lollipop-fill--pink {
+      background: var(--primary);
+    }
+
+    /* Main Quiz Stage */
+    .quiz-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .stage-progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-pill-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-pill--grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .badge-pill--positive {
+      background: var(--positive-surface);
+      color: var(--positive);
+    }
+
+    .badge-pill--error {
+      background: var(--error-surface);
+      color: var(--error);
+    }
+
+    .badge-pill--warning {
+      background: var(--warning-surface);
+      color: var(--warning);
+    }
+
+    .stage-progress-bar-wrap {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+
+    .scenario-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .scenario-prompt-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .scenario-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .scenario-setup {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    .scenario-scene-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .scene-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Choice Cards */
+    .choices-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      font-size: var(--body-size);
+      font-weight: 500;
+      line-height: 1.5;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-key {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .choice-btn.is-correct {
+      background: var(--positive-surface);
+      outline: 3px solid var(--positive);
+      outline-offset: -3px;
+      box-shadow: var(--shadow-sky);
+    }
+
+    .choice-btn.is-correct .choice-key {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .choice-btn.is-disaster {
+      background: var(--error-surface);
+      outline: 3px solid var(--error);
+      outline-offset: -3px;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .choice-btn.is-disaster .choice-key {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .choice-btn.is-dimmed {
+      opacity: 0.6;
+    }
+
+    /* Instant Comedic Reaction Panel */
+    .feedback-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-pink);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    .feedback-panel--positive {
+      background: var(--positive-surface);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .feedback-panel--disaster {
+      background: var(--error-surface);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .feedback-verdict {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .feedback-deltas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .feedback-fact {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .feedback-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: var(--space-xs);
+    }
+
+    /* Result Personality Card */
+    .result-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .result-tier-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.8rem, 1.25rem + 2vw, 2.5rem);
+      color: var(--primary);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      line-height: 1.15;
+    }
+
+    .result-roast {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 60ch;
+    }
+
+    .result-badge-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .chart-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .chart-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .chart-container {
+      min-height: 220px;
+      width: 100%;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .review-row {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .review-row-q {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .section-heading em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Real-World Action Grid (4 Words) */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .sticker-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .sticker-card:nth-child(3n+2) {
+      box-shadow: var(--shadow-sky);
+    }
+
+    .sticker-card:nth-child(3n+3) {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .sticker-card:hover {
+      transform: var(--lift);
+    }
+
+    .action-word-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .sticker-card:nth-child(3n+2) .action-word-pill {
+      background: var(--tertiary-surface);
+      color: var(--on-surface);
+    }
+
+    .sticker-card:nth-child(3n+3) .action-word-pill {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .card-copy {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+
+    /* Green Tech Showcase Grid (Asymmetric Bento) */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .tech-metric {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .tech-metric--grape {
+      color: var(--secondary);
+    }
+
+    /* Interactive Checklist Pledge */
+    .pledge-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .pledge-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pledge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pledge-chip:hover {
+      transform: var(--pop-scale);
+    }
+
+    .pledge-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Sources Footer */
+    .sources-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    .sources-card h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .sources-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .inline-toast {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--positive);
+      margin: 0;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Container & Mobile Responsiveness */
+    @media (max-width: 780px) {
+      .hero-panel,
+      .scenario-layout,
+      .result-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel,
+      .quiz-stage {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Panel -->
+    <section class="hero-panel" aria-labelledby="page-title">
+      <div>
+        <span class="hero-kicker">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          PET 綠色科技 × 循環經濟情境測驗
+        </span>
+        <h1 id="page-title" class="display">喝完寶特瓶後，你是<em>地球救星</em>還是回收災難？</h1>
+        <p class="hero-lede">
+          全台一年喝掉逾 50 億支寶特瓶，回收率雖高達 95%，卻常因隨手塞煙蒂、沒沖珍奶或誤信「無限回收永動機」而降級甚至報廢！完成 5 關爆笑生存考驗，領取你的永續人格診斷書。
+        </p>
+        <div class="hero-controls">
+          <button type="button" id="btn-sound-toggle" class="btn btn-sound-on" role="switch" aria-checked="true" onclick="toggleSound()">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span id="sound-label">喜感音效：開啟</span>
+          </button>
+          <button type="button" id="btn-reset-top" class="btn btn-soft" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>重新挑戰</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-mascot-wrap">
+        <svg viewBox="0 0 220 170" width="210" height="162" aria-hidden="true">
+          <rect x="18" y="20" width="184" height="130" rx="28" fill="var(--surface-container-low)"></rect>
+          <!-- Bottle Body -->
+          <rect x="86" y="42" width="48" height="92" rx="14" fill="var(--tertiary-surface)" stroke="var(--on-surface)" stroke-width="4"></rect>
+          <rect x="97" y="26" width="26" height="18" rx="6" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3.5"></rect>
+          <!-- Label band -->
+          <rect x="86" y="72" width="48" height="32" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"></rect>
+          <!-- Cute eyes & grin -->
+          <circle cx="101" cy="86" r="3.5" fill="var(--on-surface)"></circle>
+          <circle cx="119" cy="86" r="3.5" fill="var(--on-surface)"></circle>
+          <path d="M102 94 Q110 101 118 94" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"></path>
+          <!-- Floating stickers -->
+          <circle cx="48" cy="54" r="14" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3"></circle>
+          <path d="M43 54 L48 59 L55 49" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          <rect x="150" y="96" width="34" height="22" rx="11" fill="var(--warning-surface)" stroke="var(--warning)" stroke-width="3"></rect>
+          <text x="167" y="111" text-anchor="middle" font-size="11" font-weight="900" fill="var(--warning)">rPET</text>
+        </svg>
+        <p class="mascot-caption">寶特瓶小劇場：別把我當行動煙灰缸！</p>
+      </div>
+    </section>
+
+    <!-- Animated Live Score Cards -->
+    <section class="stats-grid" aria-label="即時永續積分儀表板">
+      <div class="stat-card">
+        <div class="stat-label">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>永續求生積分</span>
+        </div>
+        <div class="stat-value-row">
+          <span id="stat-score" class="stat-value stat-value--pink">0</span>
+          <span class="stat-unit">/ 100 分</span>
+        </div>
+        <p id="stat-score-note" class="stat-caption">尚未作答，準備接受靈魂拷問</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <i data-lucide="droplets" aria-hidden="true"></i>
+          <span>再生瓶片純度</span>
+        </div>
+        <div class="stat-value-row">
+          <span id="stat-purity" class="stat-value">100</span>
+          <span class="stat-unit">%</span>
+        </div>
+        <div class="lollipop-track" aria-hidden="true">
+          <div id="purity-bar" class="lollipop-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <i data-lucide="leaf" aria-hidden="true"></i>
+          <span>累積減碳貢獻</span>
+        </div>
+        <div class="stat-value-row">
+          <span id="stat-co2" class="stat-value stat-value--grape">0</span>
+          <span class="stat-unit">g CO₂e</span>
+        </div>
+        <p id="stat-co2-note" class="stat-caption">使用 rPET 較石油新料減碳 61%</p>
+      </div>
+    </section>
+
+    <!-- Main Interactive Quiz / Result Stage -->
+    <section id="quiz-stage" class="quiz-stage" aria-live="polite">
+      <!-- Rendered dynamically by JS -->
+    </section>
+
+    <!-- Real-World Action Callouts: 4-Word Mantra -->
+    <section class="section-block" aria-labelledby="action-heading">
+      <div>
+        <h2 id="action-heading" class="section-heading">實戰守則：讓寶特瓶真正<em>復活</em>的四字心法</h2>
+        <p class="section-sub">
+          台灣寶特瓶雖有高回收率，卻常因源頭雜質與多材質混雜被迫降級或焚化。日常只要多做四個動作，就能把垃圾變回食品級寶藏：
+        </p>
+      </div>
+
+      <div class="action-grid">
+        <article class="sticker-card">
+          <span class="action-word-pill">1. 清清</span>
+          <h3 class="card-title">喝完立刻沖水淨空</h3>
+          <p class="card-copy">
+            台灣高溫潮濕，殘留糖分與奶精會迅速滋生黑黴菌滲入塑膠微孔造成黃變；5%–8% 塞入煙蒂或檳榔渣的瓶子更會害整批料片報廢。
+          </p>
+        </article>
+
+        <article class="sticker-card">
+          <span class="action-word-pill">2. 撕撕</span>
+          <h3 class="card-title">去標籤分瓶蓋，看地區規則</h3>
+          <p class="card-copy">
+            台灣回收建議撕除 PVC 收縮膜並分離 PP/PE 瓶蓋減輕浮沉分選負擔；但赴德國使用 Pfand 退瓶機時切記保留完整 DPG 油墨條碼！
+          </p>
+        </article>
+
+        <article class="sticker-card">
+          <span class="action-word-pill">3. 壓壓</span>
+          <h3 class="card-title">壓扁排氣省碳排</h3>
+          <p class="card-copy">
+            塑膠容器「體積大、重量輕」，未壓扁的回收車往往裝滿空氣卻沒達載重，推高逆向物流油耗與人力成本。踩扁再丟省空間又減碳！
+          </p>
+        </article>
+
+        <article class="sticker-card">
+          <span class="action-word-pill">4. 源頭減量</span>
+          <h3 class="card-title">自備水瓶＋奉茶行動</h3>
+          <p class="card-copy">
+            高溫熔融會造成 PET 分子鏈斷裂（特性黏度 IV 下降），無法無限循環。搭配「奉茶行動」1.3 萬據點免費裝水，已少用 177 萬瓶裝水、減碳 271 噸！
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Daily Action Pledge Tracker (Persisted via notebookAppApi) -->
+      <div class="pledge-card">
+        <div>
+          <h3 class="card-title">今日永續打卡承諾（自動儲存進度）</h3>
+          <p id="pledge-status" class="inline-toast">點選你今天已經做到的環保小動作，累積個人實踐徽章！</p>
+        </div>
+        <div class="pledge-chips" role="group" aria-label="今日永續行動打卡">
+          <button type="button" class="pledge-chip" data-pledge="rinse" aria-pressed="false" onclick="togglePledge('rinse')">
+            <i data-lucide="droplet" aria-hidden="true"></i>
+            <span>空瓶有沖乾淨</span>
+          </button>
+          <button type="button" class="pledge-chip" data-pledge="peel" aria-pressed="false" onclick="togglePledge('peel')">
+            <i data-lucide="scissors" aria-hidden="true"></i>
+            <span>標籤瓶蓋有分開</span>
+          </button>
+          <button type="button" class="pledge-chip" data-pledge="crush" aria-pressed="false" onclick="togglePledge('crush')">
+            <i data-lucide="minimize-2" aria-hidden="true"></i>
+            <span>壓扁再投回收桶</span>
+          </button>
+          <button type="button" class="pledge-chip" data-pledge="refill" aria-pressed="false" onclick="togglePledge('refill')">
+            <i data-lucide="cup-soda" aria-hidden="true"></i>
+            <span>今日改用環保杯</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Green Tech Showcase -->
+    <section class="section-block" aria-labelledby="tech-heading">
+      <div>
+        <h2 id="tech-heading" class="section-heading">綠色科技圖鑑：拯救塑膠的三大黑科技</h2>
+        <p class="section-sub">
+          除了做好日常分類，材料科學、AI 邊緣運算與制度創新也正在打破「降級循環」的魔咒：
+        </p>
+      </div>
+
+      <div class="tech-grid">
+        <article class="sticker-card">
+          <div class="tech-metric">-61% 碳排</div>
+          <h3 class="card-title">遠東新 rPET 與單一材質鞋款</h3>
+          <p class="card-copy">
+            生產 1 公斤 rPET 較原生聚酯減少約 61% 溫室氣體排放（TÜV 認證）。透過聚酯改質技術製成 rTPEE 發泡鞋中底，打造可免拆解整雙循環的 Salomon 環保溯溪鞋，減碳 10%–30%。
+          </p>
+        </article>
+
+        <article class="sticker-card">
+          <div class="tech-metric">0.89 W / 96.64%</div>
+          <h3 class="card-title">K210 AI 邊緣智慧回收桶</h3>
+          <p class="card-copy">
+            英國倫敦大學學院（UCL）將輕量 MobileNet 模型部署於 K210 邊緣晶片，無需聯網即達 96.64% 辨識準確率且僅耗電 0.89 瓦（比 Jetson Nano 的 4.7 瓦更省電），還能偵測人手防夾傷！
+          </p>
+        </article>
+
+        <article class="sticker-card">
+          <div class="tech-metric tech-metric--grape">93.5%–95%+</div>
+          <h3 class="card-title">德國 DPG 押金退瓶閉環</h3>
+          <p class="card-copy">
+            每瓶預收 0.25 歐元押金，退瓶機於 1 秒內光學掃描 DPG 防偽安全油墨並跨超市即時清算。未混入廚餘的超高純度空瓶直接回流食品級瓶到瓶再生，系統完全自給自足。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Plain-text Grounded Sources -->
+    <footer class="sources-card">
+      <h3>資料來源與科學實證說明</h3>
+      <ul class="sources-list">
+        <li>工程科技導論專題報告：《生活塑膠與寶特瓶（PET）綠色科技專題報告》（含台灣 PET 7 步驟流程、回收瓶頸、遠東新世紀 rPET 碳排盤查與德國 Pfand 押金制比較）。</li>
+        <li>環境部資源循環署、願景工程基金會（引用永溢環保科技實務統計）、衛生福利部食品藥物管理署《PET 再製酯粒原料適宜性申請作業流程》、美國 FDA 與加拿大衛生部再生塑膠指引。</li>
+        <li>遠東新世紀企業永續特別報導（單一聚酯材質 rTPEE 與 Salomon 合作案例）、奉茶行動減碳統計與台灣循環經濟產值資料。</li>
+        <li>University College London 研究論文（Xueying Li &amp; Ryan Grammenos, 2022）：A Smart Recycling Bin Using Waste Image Classification at the Edge（Jetson Nano 與 K210 邊緣推論數據）。</li>
+      </ul>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SCENARIOS = [
+      {
+        id: `q1`,
+        badge: `情境 01｜街頭飲料終局`,
+        sceneTag: `台灣夏季 35°C 街頭實境`,
+        title: `喝完最後一口寶特瓶飲料後，你的下一步是？`,
+        setup: `剛買的手搖感寶特瓶茶飲見底了，旁邊正好有一個路邊資源回收桶，但你的手上還捏著剛抽完的煙蒂與吃剩的渣……`,
+        svgKey: `bottle_clean`,
+        choices: [
+          {
+            key: `A`,
+            text: `把熄滅的煙蒂跟檳榔渣塞進去當「行動灰燼缸」`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -45,
+            co2Delta: 0,
+            verdictBadge: `爆笑警示`,
+            verdictTitle: `恭喜！你讓整批 500 公斤回收料因為黃變惡臭直接報廢！`,
+            explanation: `你以為「反正都會洗」嗎？這批無辜的 PET 瓶片在粉碎清洗線直接被染上焦油與色素，處理廠廢水成本暴增，最後只好含淚整批送進焚化爐。`,
+            fact: `根據永溢環保科技實務統計，台灣約有 5% 至 8% 回收寶特瓶被塞入煙蒂、檳榔渣甚至機油溶劑，是後端再生廠最崩潰的隱形殺手。`
+          },
+          {
+            key: `B`,
+            text: `隨手放桌上讓最後兩滴珍奶在夏日太陽下自由發酵`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -30,
+            co2Delta: 0,
+            verdictBadge: `爆笑警示`,
+            verdictTitle: `恭喜！你成功培養出全新的黑黴菌生態系！`,
+            explanation: `在 35°C 潮濕空氣加持下，殘留糖分與奶精不到一天就變成微生物五星級渡假村！黴菌分泌的有機酸滲進塑膠微孔，造粒直接出現黃變與黑點。`,
+            fact: `台灣氣候高溫潮濕，飲料瓶若未沖洗就堆置，發酵異味與黴菌毒素會導致再生酯粒無法通過食安級或高級紡織品門檻。`
+          },
+          {
+            key: `C`,
+            text: `沖洗乾淨、拆掉塑膠標籤撕撕看、壓扁投進回收桶`,
+            isCorrect: true,
+            points: 20,
+            purityDelta: 5,
+            co2Delta: 32,
+            verdictBadge: `神仙達人正解`,
+            verdictTitle: `神仙等級回收達人！再生廠廠長想跟你結拜！`,
+            explanation: `「清、撕、壓」三連擊完美命中台灣 PET 7 步驟流程！去掉異材質標籤與雜質，讓寶特瓶有機會重返高價值的「瓶到瓶」食品級循環，而不是被降級做成填充棉。`,
+            fact: `台灣每年使用逾 50 億支寶特瓶，做好乾淨分類與壓縮打包，能大幅降低逆向物流的空載油耗，並減少 1 噸回收料約 0.59 噸 CO₂ 排放。`
+          }
+        ]
+      },
+      {
+        id: `q2`,
+        badge: `情境 02｜德國超市退瓶記`,
+        sceneTag: `德國 Pfand 自動退瓶機（RVM）`,
+        title: `來到德國超市體驗退瓶機（DPG 系統），你拿出了……？`,
+        setup: `你在柏林超市看見一台閃閃發亮的自動退瓶機，只要投瓶就能換 0.25 歐元購物抵用券。你自信滿滿從背包掏出一件戰利品……`,
+        svgKey: `german_rvm`,
+        choices: [
+          {
+            key: `A`,
+            text: `昨天從台灣帶來、在夜市買的塑膠手搖杯想換 0.25 歐元`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -20,
+            co2Delta: 0,
+            verdictBadge: `機台嗶嗶叫`,
+            verdictTitle: `警告！手搖杯沒有 DPG 安全油墨標章，請勿強行餵食！`,
+            explanation: `退瓶機內部的高精度光學掃描儀在 1 秒內就把你的手搖杯吐出來了！想白嫖 0.25 歐元？中央清算平台表示：「這杯子沒繳過押金喔親！」`,
+            fact: `德國強制押金退瓶制規定飲料商出廠時即須註冊並繳納每瓶 0.25 歐元押金，未退回的押金則留存系統補貼機台與物流，無須政府財政補貼。`
+          },
+          {
+            key: `B`,
+            text: `受過台灣環保教育洗禮、早已撕掉標籤的黑松沙士空瓶`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -10,
+            co2Delta: 10,
+            verdictBadge: `機台冷酷拒收`,
+            verdictTitle: `光學條碼掃不到，請手下留情不要把標籤撕光！`,
+            explanation: `在台灣撕標籤是美德，在德國卻會讓機器瞬間失明！沒有瓶身上的 DPG 防偽安全油墨標章與條碼，機台無法驗證真偽與跨超市資金清算。`,
+            fact: `德國退瓶機配備高精度光學掃描儀與安全油墨感測器，可在 1 秒內辨識 DPG 標章防止條碼偽造，並即時與中央平台對帳。`
+          },
+          {
+            key: `C`,
+            text: `印有 DPG 專屬防偽標章且保持完整乾淨的空瓶`,
+            isCorrect: true,
+            points: 20,
+            purityDelta: 10,
+            co2Delta: 40,
+            verdictBadge: `叮咚！入帳成功`,
+            verdictTitle: `嗶！0.25 歐元入帳，營運自給自足閉環達成！`,
+            explanation: `掃描一秒過關！你的空瓶沒有混入任何廚餘或一般垃圾，直接邁向高純度食品級再製循環，順手還賺回約新台幣 8.5 元的購物金！`,
+            fact: `德國一次性塑膠飲料瓶回收率長期高達 93.5% 至 95%+，遠高於美國約 31% 與台灣一般塑膠整體回收率約 40%。`
+          }
+        ]
+      },
+      {
+        id: `q3`,
+        badge: `情境 03｜物理極限大辯論`,
+        sceneTag: `熱力學與高分子材料實驗室`,
+        title: `關於寶特瓶的再生魔法，你相信哪個傳說？`,
+        setup: `聚餐時朋友拿出瓶裝水開講環保哲學，大家對「寶特瓶到底能不能無限復活」吵得不可開交。身為冷靜的科學人，你點頭認同哪一句？`,
+        svgKey: `polymer_chain`,
+        choices: [
+          {
+            key: `A`,
+            text: `寶特瓶可以無限次回收 100 萬次，達成宇宙永續永動機！`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -15,
+            co2Delta: 0,
+            verdictBadge: `熱力學第二定律冷笑`,
+            verdictTitle: `醒醒吧！分子鏈在高溫剪切下早就斷裂變短了！`,
+            explanation: `每次高溫熔融物理再製，PET 的聚合物長鏈就會被砍短一截，特性黏度（IV 值）下降、材料變脆又泛黃。想靠物理回收演完一百萬次？物理學家會直接哭暈在實驗室。`,
+            fact: `此外 rPET 具有極強吸濕性，若乾燥不徹底，殘留水分在高溫射出時會引發「水解反應」，大幅喪失材料強度。`
+          },
+          {
+            key: `B`,
+            text: `只要有丟進回收桶就是萬靈丹，每天狂買 5 瓶瓶裝水沒關係！`,
+            isCorrect: false,
+            points: 5,
+            purityDelta: -10,
+            co2Delta: 0,
+            verdictBadge: `正解解析：迷思破解`,
+            verdictTitle: `錯！回收再好也會有耗損，源頭減量與自備水瓶才是王道！`,
+            explanation: `「回收做得好」不等於「零環境代價」。台灣寶特瓶多數仍降級做成紡織品或打包帶，最終還是走向廢棄。少買一瓶，比事後搶救更威風！`,
+            fact: `台灣的「奉茶行動」App 串連超過 1.3 萬個免費飲水據點，已累計減少約 177 萬支瓶裝水消費、減碳達 271 公噸。`
+          },
+          {
+            key: `C`,
+            text: `使用 rPET 再生聚酯比石油新料減少 61% 碳排，但物理極限依然存在`,
+            isCorrect: true,
+            points: 20,
+            purityDelta: 10,
+            co2Delta: 48,
+            verdictBadge: `物理學大師真知灼見`,
+            verdictTitle: `滿分洞察！既善用再生減碳，也懂得熱力學沒有 100% 閉環！`,
+            explanation: `太神啦！你精準掌握了循環經濟的核心真相：物理回收能幫 rPET 大幅減碳 61%，但要突破分子劣化限制，還需要化學解聚（Tertiary recycling）與源頭減量雙管齊下！`,
+            fact: `美國 FDA 與台灣食藥署皆規範食品級再生料須通過來源控制與污染物挑戰測試；遠東新世紀盤查顯示 1 公斤 rPET 可減少約 61% 溫室氣體排放。`
+          }
+        ]
+      },
+      {
+        id: `q4`,
+        badge: `情境 04｜AI 智慧桶實測`,
+        sceneTag: `UCL 邊緣運算 K210 智慧回收站`,
+        title: `街角出現了一台 AI 智慧回收桶（K210 邊緣晶片），你丟入一個髒便當盒……？`,
+        setup: `這台配備頂部攝影機與偵測盒的街頭 AI 回收桶號稱不插市電就能上工。你抱著實驗心態，把剛吃完、還留著排骨油漬的髒便當盒往投入口塞……`,
+        svgKey: `ai_bin`,
+        choices: [
+          {
+            key: `A`,
+            text: `AI 鏡頭毫秒級閃紅燈阻絕，當場鎖門拒收這個油膩便當盒！`,
+            isCorrect: true,
+            points: 20,
+            purityDelta: 10,
+            co2Delta: 35,
+            verdictBadge: `96.64% 辨識率攔截`,
+            verdictTitle: `賓果！AI 鏡頭毫秒級閃紅燈阻絕：拒絕雜質混入！`,
+            explanation: `別想偷偷混進去！頂部攝影機拍下影像後，K210 邊緣晶片不靠雲端直接以輕量 MobileNet 模型即時推論，準確率高達 96.64%，把污染源直接擋在門外！`,
+            fact: `UCL 研究團隊將模型壓縮部署於僅耗電 0.89 W 的 K210 晶片（比 Jetson Nano 的 4.7 W 更省電，且遠低於市售須插 230V 電源的高價智慧桶），能搭配太陽能板普及於街頭。`
+          },
+          {
+            key: `B`,
+            text: `閘門順便把你的手夾住，並啟動內部高壓熱水幫便當盒免費洗澡`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -15,
+            co2Delta: 0,
+            verdictBadge: `爆笑腦補警告`,
+            verdictTitle: `想太多！它內建「手部偵測防夾」，才不會夾手或幫你洗便當！`,
+            explanation: `這台 AI 桶除了傳統的紙類、金屬、塑膠、紙板、玻璃五大分類，研究人員還特地加入了「Hand（人手）」與「Empty（空箱）」兩種辨識類別！偵測到你的手會乖乖等待，絕對不會咬人。`,
+            fact: `邊緣 AI 回收桶透過觸控螢幕回饋引導民眾正確投遞，降低「覺得麻煩」與「不知道怎麼分」兩大阻礙回收率的心理門檻。`
+          },
+          {
+            key: `C`,
+            text: `畫面卡住轉圈圈 30 秒，把照片傳到雲端最後跳出 404 當機畫面`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -10,
+            co2Delta: 0,
+            verdictBadge: `規格嚴重低估`,
+            verdictTitle: `冤枉啊！人家跑的是本地邊緣運算，連網路延遲都沒有！`,
+            explanation: `傳統 CNN 丟上雲端才會發生傳輸延遲與隱私外洩問題。K210 直接把加速後的模型塞進本機端，離線毫秒完成分類，就算放在沒插座也沒 Wi-Fi 的公園照樣秒判！`,
+            fact: `研究中 Jetson Nano 運行 MobileNet V3 Large 達 40 IPS（4.698 W、95.98% 準確率），而 K210 運行 MobileNet V1 更達成 96.64% 準確率與僅 0.89 W 超低功耗。`
+          }
+        ]
+      },
+      {
+        id: `q5`,
+        badge: `情境 05｜回收廠魔王關卡`,
+        sceneTag: `光學分選線與單一材質設計室`,
+        title: `終極挑戰：你看到黑色咖啡杯蓋與異材質複合鞋，哪個設計才不會讓廠長崩潰？`,
+        setup: `最後一關來到後端分選廠！輸送帶上正滾來五顏六色的塑膠雜物，廠長頂著黑眼圈問你：哪種作法才能救救他的光學分選機？`,
+        svgKey: `single_material`,
+        choices: [
+          {
+            key: `A`,
+            text: `全黑咖啡杯蓋＋整圈 PVC 收縮膜，讓機器憑第六感自動感應分離`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -30,
+            co2Delta: 0,
+            verdictBadge: `爆笑警示`,
+            verdictTitle: `廠長已哭暈！黑色塑膠在紅外線光學分選機前根本完全「隱形」！`,
+            explanation: `多層複合材質（MLP）、PVC 標籤與深色塑膠在分選線上極難辨識，重新染色與拆解的成本遠高於石化新料，無利可圖的工廠最後只能按下焚化爐按鈕。`,
+            fact: `據環境部資訊指出，深色與複合塑膠常因技術與經濟瓶頸被迫焚化；此外如橡膠鞋底＋皮革＋泡棉膠合的一般市售鞋，也因難以拆解而無法回收。`
+          },
+          {
+            key: `B`,
+            text: `採用「單一聚酯材質」設計（如 rTPEE 寶特瓶再生鞋中底），免拆解直接循環！`,
+            isCorrect: true,
+            points: 20,
+            purityDelta: 10,
+            co2Delta: 45,
+            verdictBadge: `生態設計大師`,
+            verdictTitle: `完美破關！單一材質化讓整雙鞋不必拆解就能重返循環！`,
+            explanation: `真正高段班的綠色科技從「設計端」就解決問題！把鞋面、中底都統一成同質性聚酯，用消費後回收寶特瓶改質成環保彈性體 rTPEE，性能比傳統 EVA 更好又減碳！`,
+            fact: `遠東新世紀將回收寶特瓶製成 rTPEE 鞋中底，具備 10%–30% 減碳效益，並與法國品牌 Salomon 合作導入 Solamphibian 永續鞋款商業化上市。`
+          },
+          {
+            key: `C`,
+            text: `分選太累了，不如直接從國外多進口 24 萬噸廢塑膠回來混合湊數`,
+            isCorrect: false,
+            points: 0,
+            purityDelta: -25,
+            co2Delta: 0,
+            verdictBadge: `母湯政策警報`,
+            verdictTitle: `別再添亂了！進口劣質廢塑膠已經快把本土焚化爐塞爆啦！`,
+            explanation: `國外低價廢塑膠常夾雜大量無法回收的雜質，不僅排擠本土乾淨回收料的價格與市場空間，還讓我們幫別人燒垃圾製造額外碳排。`,
+            fact: `統計指出台灣年均進口約 24.4 萬公噸廢塑膠；完善本土分類品質與提升再生料法規誘因，才是讓國內循環真正成立的關鍵。`
+          }
+        ]
+      }
+    ];
+
+    const PERSONALITIES = [
+      {
+        minScore: 85,
+        tier: `熱力學減碳大師`,
+        badge: `傳奇 SSR 永續領航員`,
+        roast: `連德國 DPG 退瓶機跟 K210 AI 鏡頭都想直接發終身 VIP 卡給你！你不但懂得「清、撕、壓」，還看穿了熱力學第二定律與分子鏈斷裂的真相，更知道「源頭減量＋單一材質設計」才是終極王道！`,
+        colorToken: `var(--positive)`
+      },
+      {
+        minScore: 60,
+        tier: `城市循環見習生`,
+        badge: `潛力 SR 綠色守護者`,
+        roast: `表現相當不錯！你已經避開了大多數的「灰燼缸」跟「黴菌陷阱」，不過偶爾還是會被異材質標籤或國外退瓶規則小考倒。補齊熱力學與邊緣 AI 知識後，馬上就能晉升大師級！`,
+        colorToken: `var(--secondary)`
+      },
+      {
+        minScore: 30,
+        tier: `微塑膠製造狂魔（洗心革面中）`,
+        badge: `警告 R 級回收破壞神`,
+        roast: `你有想回收的熱血，但常常不小心讓 500 公斤寶特瓶在後端集體發霉黃變，或是試圖拿手搖杯挑戰德國光學條碼機……別灰心，現在開始實踐「清清、撕撕、壓壓」還來得及！`,
+        colorToken: `var(--warning)`
+      },
+      {
+        minScore: 0,
+        tier: `塑膠生態毀滅者`,
+        badge: `災難 N 級廠長天敵`,
+        roast: `全台灣回收廠長看到你走近回收桶都會自動拉下鐵捲門！煙蒂塞瓶子、珍奶養黑黴、黑杯蓋配 PVC 標籤全都中招，K210 AI 晶片為了攔截你差點過載——請立刻把下面的「四字心法」背起來！`,
+        colorToken: `var(--error)`
+      }
+    ];
+
+    let appState = {
+      currentIndex: 0,
+      score: 0,
+      purity: 100,
+      co2Saved: 0,
+      streak: 0,
+      soundEnabled: true,
+      answers: {},
+      completed: false,
+      pledges: []
+    };
+
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!appState.soundEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type, volume) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(volume || 0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {
+        // Ignore audio block
+      }
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0, 0.11, 'triangle', 0.14);
+      playTone(659.25, 0.09, 0.11, 'triangle', 0.14);
+      playTone(783.99, 0.18, 0.22, 'triangle', 0.16);
+      playTone(1046.5, 0.28, 0.28, 'sine', 0.12);
+    }
+
+    function playDisasterSound() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.42);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.48);
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function playClickSound() {
+      playTone(440, 0, 0.06, 'sine', 0.08);
+    }
+
+    function playFanfareSound() {
+      playTone(523.25, 0, 0.14, 'triangle', 0.13);
+      playTone(659.25, 0.12, 0.14, 'triangle', 0.13);
+      playTone(783.99, 0.24, 0.14, 'triangle', 0.13);
+      playTone(1046.5, 0.36, 0.42, 'triangle', 0.16);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback if shim absent
+      }
+    }
+
+    function getSceneSvg(key) {
+      if (key === `bottle_clean`) {
+        return `<svg viewBox="0 0 180 140" width="168" height="130" aria-hidden="true">
+          <rect x="10" y="10" width="160" height="120" rx="24" fill="var(--surface-container-low)"></rect>
+          <rect x="52" y="34" width="38" height="78" rx="12" fill="var(--tertiary-surface)" stroke="var(--on-surface)" stroke-width="3.5"></rect>
+          <rect x="61" y="22" width="20" height="14" rx="5" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"></rect>
+          <circle cx="122" cy="64" r="22" fill="var(--warning-surface)" stroke="var(--warning)" stroke-width="3"></circle>
+          <circle cx="116" cy="60" r="3" fill="var(--warning)"></circle>
+          <circle cx="128" cy="60" r="3" fill="var(--warning)"></circle>
+          <path d="M115 71 Q122 65 129 71" fill="none" stroke="var(--warning)" stroke-width="2.5" stroke-linecap="round"></path>
+          <text x="122" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface-variant)">黴菌退散！</text>
+        </svg>`;
+      }
+      if (key === `german_rvm`) {
+        return `<svg viewBox="0 0 180 140" width="168" height="130" aria-hidden="true">
+          <rect x="10" y="10" width="160" height="120" rx="24" fill="var(--surface-container-low)"></rect>
+          <rect x="34" y="24" width="76" height="92" rx="16" fill="var(--secondary-container)" stroke="var(--on-surface)" stroke-width="3.5"></rect>
+          <circle cx="72" cy="66" r="20" fill="var(--on-surface)"></circle>
+          <circle cx="72" cy="66" r="10" fill="var(--primary)"></circle>
+          <rect x="118" y="42" width="38" height="28" rx="10" fill="var(--positive-surface)" stroke="var(--positive)" stroke-width="3"></rect>
+          <text x="137" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="var(--positive)">0.25€</text>
+          <text x="137" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface-variant)">DPG 掃描</text>
+        </svg>`;
+      }
+      if (key === `polymer_chain`) {
+        return `<svg viewBox="0 0 180 140" width="168" height="130" aria-hidden="true">
+          <rect x="10" y="10" width="160" height="120" rx="24" fill="var(--surface-container-low)"></rect>
+          <path d="M28 54 L52 40 L76 54 L100 40 L124 54 L148 40" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M28 88 L50 76 M74 88 L96 76 M118 88 L142 76" fill="none" stroke="var(--secondary)" stroke-width="4.5" stroke-linecap="round"></path>
+          <text x="90" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface-variant)">高溫剪切 → 分子鏈斷裂</text>
+        </svg>`;
+      }
+      if (key === `ai_bin`) {
+        return `<svg viewBox="0 0 180 140" width="168" height="130" aria-hidden="true">
+          <rect x="10" y="10" width="160" height="120" rx="24" fill="var(--surface-container-low)"></rect>
+          <rect x="44" y="28" width="92" height="62" rx="14" fill="var(--tertiary-surface)" stroke="var(--on-surface)" stroke-width="3.5"></rect>
+          <circle cx="90" cy="59" r="16" fill="var(--on-surface)"></circle>
+          <circle cx="90" cy="59" r="7" fill="var(--error)"></circle>
+          <rect x="52" y="96" width="76" height="22" rx="11" fill="var(--primary-container)"></rect>
+          <text x="90" y="111" text-anchor="middle" font-size="11" font-weight="900" fill="var(--on-surface)">K210: 0.89W</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 180 140" width="168" height="130" aria-hidden="true">
+        <rect x="10" y="10" width="160" height="120" rx="24" fill="var(--surface-container-low)"></rect>
+        <path d="M36 94 Q54 58 84 68 L138 78 Q148 82 144 96 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3.5" stroke-linejoin="round"></path>
+        <rect x="34" y="94" width="112" height="12" rx="6" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"></rect>
+        <text x="90" y="42" text-anchor="middle" font-size="12" font-weight="900" fill="var(--secondary)">100% 單一聚酯 rTPEE</text>
+      </svg>`;
+    }
+
+    function getPersonality(score) {
+      for (let i = 0; i < PERSONALITIES.length; i++) {
+        if (score >= PERSONALITIES[i].minScore) {
+          return PERSONALITIES[i];
+        }
+      }
+      return PERSONALITIES[PERSONALITIES.length - 1];
+    }
+
+    function updateScoreCards() {
+      const scoreEl = document.getElementById('stat-score');
+      const scoreNoteEl = document.getElementById('stat-score-note');
+      const purityEl = document.getElementById('stat-purity');
+      const purityBarEl = document.getElementById('purity-bar');
+      const co2El = document.getElementById('stat-co2');
+      const co2NoteEl = document.getElementById('stat-co2-note');
+
+      const clampedPurity = Math.max(5, Math.min(100, appState.purity));
+      const answeredCount = Object.keys(appState.answers).length;
+
+      if (scoreEl) scoreEl.textContent = String(appState.score);
+      if (scoreNoteEl) {
+        if (answeredCount === 0) {
+          scoreNoteEl.textContent = `尚未作答，準備接受靈魂拷問`;
+        } else if (appState.completed) {
+          scoreNoteEl.textContent = `挑戰完成！最終鑑定：${getPersonality(appState.score).tier}`;
+        } else {
+          scoreNoteEl.textContent = `已完成 ${answeredCount} / ${SCENARIOS.length} 關，連勝 ×${appState.streak}`;
+        }
+      }
+
+      if (purityEl) purityEl.textContent = String(clampedPurity);
+      if (purityBarEl) {
+        purityBarEl.style.width = `${clampedPurity}%`;
+        purityBarEl.className = clampedPurity < 50 ? `lollipop-fill lollipop-fill--pink` : `lollipop-fill`;
+      }
+
+      if (co2El) co2El.textContent = String(appState.co2Saved);
+      if (co2NoteEl) {
+        const bottlesEq = Math.round(appState.co2Saved / 24);
+        co2NoteEl.textContent = appState.co2Saved > 0
+          ? `相當於搶救約 ${bottlesEq} 支寶特瓶的循環價值`
+          : `使用 rPET 較石油新料減碳 61%`;
+      }
+    }
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById('btn-sound-toggle');
+      const label = document.getElementById('sound-label');
+      if (!btn || !label) return;
+      btn.setAttribute('aria-checked', appState.soundEnabled ? 'true' : 'false');
+      if (appState.soundEnabled) {
+        btn.className = `btn btn-sound-on`;
+        label.textContent = `喜感音效：開啟`;
+      } else {
+        btn.className = `btn btn-soft`;
+        label.textContent = `喜感音效：靜音`;
+      }
+    }
+
+    function updatePledgeUI() {
+      const chips = document.querySelectorAll('.pledge-chip');
+      chips.forEach(function (chip) {
+        const key = chip.getAttribute('data-pledge');
+        const active = Array.isArray(appState.pledges) && appState.pledges.indexOf(key) !== -1;
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      const statusEl = document.getElementById('pledge-status');
+      if (statusEl) {
+        const count = Array.isArray(appState.pledges) ? appState.pledges.length : 0;
+        if (count === 0) {
+          statusEl.textContent = `點選你今天已經做到的環保小動作，累積個人實踐徽章！`;
+        } else if (count === 4) {
+          statusEl.textContent = `太強了！今日「清、撕、壓、減量」四字心法 4 / 4 全部達成！`;
+        } else {
+          statusEl.textContent = `已打卡 ${count} / 4 項永續行動（進度已自動保存）`;
+        }
+      }
+    }
+
+    function renderQuizStage() {
+      const stage = document.getElementById('quiz-stage');
+      if (!stage) return;
+
+      if (appState.completed) {
+        renderResultCard(stage);
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      const scenario = SCENARIOS[appState.currentIndex] || SCENARIOS[0];
+      const chosenKey = appState.answers[scenario.id] || null;
+      const chosenChoice = chosenKey
+        ? scenario.choices.find(function (c) { return c.key === chosenKey; })
+        : null;
+
+      const progressPct = Math.round(((appState.currentIndex + (chosenChoice ? 1 : 0)) / SCENARIOS.length) * 100);
+      const isLast = appState.currentIndex === SCENARIOS.length - 1;
+
+      let choicesHtml = '';
+      for (let i = 0; i < scenario.choices.length; i++) {
+        const c = scenario.choices[i];
+        let btnClass = `choice-btn`;
+        if (chosenChoice) {
+          if (c.key === chosenChoice.key) {
+            btnClass += c.isCorrect ? ` is-correct` : ` is-disaster`;
+          } else if (c.isCorrect) {
+            btnClass += ` is-correct`;
+          } else {
+            btnClass += ` is-dimmed`;
+          }
+        }
+        choicesHtml += `
+          <button type="button" class="${btnClass}" ${chosenChoice ? 'disabled' : ''} onclick="selectChoice('${scenario.id}', '${c.key}')">
+            <span class="choice-key">${c.key}</span>
+            <span>${c.text}</span>
+          </button>
+        `;
+      }
+
+      let feedbackHtml = '';
+      if (chosenChoice) {
+        const panelClass = chosenChoice.isCorrect
+          ? `feedback-panel feedback-panel--positive`
+          : `feedback-panel feedback-panel--disaster`;
+        const badgeClass = chosenChoice.isCorrect
+          ? `badge-pill badge-pill--positive`
+          : `badge-pill badge-pill--error`;
+        const puritySign = chosenChoice.purityDelta >= 0 ? `+${chosenChoice.purityDelta}%` : `${chosenChoice.purityDelta}%`;
+
+        feedbackHtml = `
+          <div class="${panelClass}" role="status">
+            <div class="feedback-header">
+              <span class="${badgeClass}">${chosenChoice.verdictBadge}</span>
+              <div class="feedback-deltas">
+                <span class="badge-pill badge-pill--grape">積分 +${chosenChoice.points}</span>
+                <span class="badge-pill ${chosenChoice.purityDelta >= 0 ? 'badge-pill--positive' : 'badge-pill--warning'}">純度 ${puritySign}</span>
+                <span class="badge-pill">減碳 +${chosenChoice.co2Delta}g</span>
+              </div>
+            </div>
+            <h3 class="feedback-verdict">${chosenChoice.verdictTitle}</h3>
+            <p class="feedback-body">${chosenChoice.explanation}</p>
+            <div class="feedback-fact">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <span><strong>綠色科技冷知識：</strong>${chosenChoice.fact}</span>
+            </div>
+            <div class="feedback-actions">
+              <button type="button" class="btn btn-primary" onclick="nextScenario()">
+                <span>${isLast ? '揭曉我的人格診斷書' : '前往下一關挑戰'}</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="stage-progress-header">
+          <div class="progress-pill-group">
+            <span class="badge-pill">${scenario.badge}</span>
+            <span class="badge-pill badge-pill--grape">第 ${appState.currentIndex + 1} / ${SCENARIOS.length} 關</span>
+            ${appState.streak >= 2 ? `<span class="badge-pill badge-pill--positive">連勝 ×${appState.streak}</span>` : ''}
+          </div>
+          <div class="stage-progress-bar-wrap">
+            <div class="lollipop-track" aria-label="測驗進度 ${progressPct}%">
+              <div class="lollipop-fill" style="width: ${progressPct}%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-layout">
+          <div class="scenario-prompt-box">
+            <h2 class="scenario-title">${scenario.title}</h2>
+            <p class="scenario-setup">${scenario.setup}</p>
+          </div>
+          <div class="scenario-scene-card">
+            ${getSceneSvg(scenario.svgKey)}
+            <span class="scene-tag">${scenario.sceneTag}</span>
+          </div>
+        </div>
+
+        <div class="choices-list" role="group" aria-label="情境選項">
+          ${choicesHtml}
+        </div>
+
+        ${feedbackHtml}
+      `;
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderResultCard(stage) {
+      const personality = getPersonality(appState.score);
+      const clampedPurity = Math.max(5, Math.min(100, appState.purity));
+
+      const benchmarks = [
+        { label: `你的再生純度`, val: clampedPurity, color: `var(--data-1)` },
+        { label: `德國 DPG 退瓶制`, val: 95, color: `var(--data-2)` },
+        { label: `日本水平循環`, val: 82, color: `var(--data-3)` },
+        { label: `台灣一般塑膠整體`, val: 40, color: `var(--data-context)` },
+        { label: `美國回收平均`, val: 31, color: `var(--data-context)` }
+      ];
+
+      let barsSvg = '';
+      for (let i = 0; i < benchmarks.length; i++) {
+        const b = benchmarks[i];
+        const y = 18 + i * 38;
+        const maxW = 300;
+        const w = Math.max(12, Math.round((b.val / 100) * maxW));
+        barsSvg += `
+          <text x="0" y="${y + 15}" font-size="13" font-weight="700" fill="var(--on-surface)">${b.label}</text>
+          <rect x="145" y="${y}" width="${maxW}" height="20" rx="10" fill="var(--surface-container-low)"></rect>
+          <rect x="145" y="${y}" width="${w}" height="20" rx="10" fill="${b.color}"></rect>
+          <text x="${145 + w + 8}" y="${y + 15}" font-size="13" font-weight="900" fill="var(--on-surface)">${b.val}%</text>
+        `;
+      }
+
+      let reviewHtml = '';
+      for (let i = 0; i < SCENARIOS.length; i++) {
+        const s = SCENARIOS[i];
+        const key = appState.answers[s.id];
+        const picked = s.choices.find(function (c) { return c.key === key; });
+        const statusBadge = picked && picked.isCorrect
+          ? `<span class="badge-pill badge-pill--positive">過關 +${picked.points}</span>`
+          : `<span class="badge-pill badge-pill--error">${picked ? picked.verdictBadge : '未作答'}</span>`;
+        reviewHtml += `
+          <div class="review-row">
+            <span class="review-row-q">${i + 1}. ${s.title}</span>
+            <div class="progress-pill-group">
+              <span class="badge-pill badge-pill--grape">選 ${key || '-'}</span>
+              ${statusBadge}
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="result-hero">
+          <div>
+            <span class="badge-pill">${personality.badge}</span>
+            <h2 class="result-tier-title">${personality.tier}</h2>
+            <p class="result-roast">${personality.roast}</p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" onclick="downloadReport()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>下載我的人格診斷書</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="restartQuizNow()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>再挑戰一次</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="result-badge-panel">
+            <svg viewBox="0 0 140 120" width="130" height="110" aria-hidden="true">
+              <circle cx="70" cy="56" r="44" fill="var(--primary-container)"></circle>
+              <circle cx="70" cy="56" r="34" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="4"></circle>
+              <text x="70" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="var(--primary)">${appState.score}</text>
+              <text x="70" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface-variant)">永續總積分 / 100</text>
+            </svg>
+            <div class="progress-pill-group">
+              <span class="badge-pill badge-pill--grape">純度 ${clampedPurity}%</span>
+              <span class="badge-pill badge-pill--positive">減碳 ${appState.co2Saved}g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3 class="chart-title">你的回收純度 vs 全球回收標竿比較</h3>
+          <div class="chart-container">
+            <svg viewBox="0 0 520 210" width="100%" height="210" role="img" aria-label="個人回收純度與國際回收率比較橫條圖">
+              ${barsSvg}
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="chart-title">5 大情境戰績總回顧</h3>
+          <div class="review-grid">
+            ${reviewHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    async function selectChoice(scenarioId, choiceKey) {
+      const scenario = SCENARIOS.find(function (s) { return s.id === scenarioId; });
+      if (!scenario) return;
+      if (appState.answers[scenarioId]) return;
+
+      const choice = scenario.choices.find(function (c) { return c.key === choiceKey; });
+      if (!choice) return;
+
+      appState.answers[scenarioId] = choiceKey;
+      appState.score += choice.points;
+      appState.purity = Math.max(5, Math.min(100, appState.purity + choice.purityDelta));
+      appState.co2Saved += choice.co2Delta;
+      appState.streak = choice.isCorrect ? appState.streak + 1 : 0;
+
+      if (choice.isCorrect) {
+        playCorrectSound();
+      } else {
+        playDisasterSound();
+      }
+
+      updateScoreCards();
+      renderQuizStage();
+      await persistState();
+    }
+
+    async function nextScenario() {
+      playClickSound();
+      if (appState.currentIndex < SCENARIOS.length - 1) {
+        appState.currentIndex += 1;
+      } else {
+        appState.completed = true;
+        playFanfareSound();
+      }
+      updateScoreCards();
+      renderQuizStage();
+      await persistState();
+    }
+
+    async function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundButtonUI();
+      if (appState.soundEnabled) {
+        playClickSound();
+      }
+      await persistState();
+    }
+
+    async function handleResetClick(btn) {
+      if (!btn) return;
+      const hasProgress = Object.keys(appState.answers).length > 0 && !appState.completed;
+      if (hasProgress && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `再按一次確認重置`;
+        btn.className = `btn btn-warning-armed`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `重新挑戰`;
+      btn.className = `btn btn-soft`;
+      await restartQuizNow();
+    }
+
+    async function restartQuizNow() {
+      playClickSound();
+      appState.currentIndex = 0;
+      appState.score = 0;
+      appState.purity = 100;
+      appState.co2Saved = 0;
+      appState.streak = 0;
+      appState.answers = {};
+      appState.completed = false;
+      updateScoreCards();
+      renderQuizStage();
+      await persistState();
+    }
+
+    async function togglePledge(key) {
+      playClickSound();
+      if (!Array.isArray(appState.pledges)) appState.pledges = [];
+      const idx = appState.pledges.indexOf(key);
+      if (idx === -1) {
+        appState.pledges.push(key);
+      } else {
+        appState.pledges.splice(idx, 1);
+      }
+      updatePledgeUI();
+      await persistState();
+    }
+
+    function downloadReport() {
+      playClickSound();
+      const personality = getPersonality(appState.score);
+      const clampedPurity = Math.max(5, Math.min(100, appState.purity));
+      const lines = [
+        `=== 生活塑膠與寶特瓶（PET）永續求生測驗｜人格診斷書 ===`,
+        `稱號：${personality.tier}（${personality.badge}）`,
+        `總積分：${appState.score} / 100 分`,
+        `再生瓶片純度：${clampedPurity}%`,
+        `累積減碳貢獻：${appState.co2Saved} g CO2e`,
+        ``,
+        `鑑定評語：`,
+        `${personality.roast}`,
+        ``,
+        `日常四字心法：清清（洗淨免發酵）、撕撕（台灣去標籤、德國留DPG）、壓壓（省物流油耗）、源頭減量（自備杯＋奉茶行動）`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `pet-recycling-personality.txt`
+        });
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Use initial state on first load
+      }
+
+      updateSoundButtonUI();
+      updateScoreCards();
+      updatePledgeUI();
+      renderQuizStage();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
